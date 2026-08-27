@@ -1,0 +1,4 @@
+spring:
+  main:
+    # Tắt hoàn toàn banner khởi động của Spring Boot (banner mặc định in ra stdout)
+    banner-mode: "off"

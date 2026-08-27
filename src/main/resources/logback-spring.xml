@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Tạo một Appender đẩy toàn bộ Log ra Standard Error (System.err) -->
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Áp dụng Appender STDERR cho Root Logger -->
+    <root level="INFO">
+        <appender-ref ref="STDERR" />
+    </root>
+
+    <!-- Xử lý riêng cho Hibernate/Spring Data JPA: Ép không cho phép in SQL ra stdout -->
+    <logger name="org.hibernate.SQL" level="INFO" />
+    <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="INFO" />
+</configuration>
